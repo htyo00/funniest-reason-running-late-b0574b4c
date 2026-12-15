@@ -11,6 +11,7 @@ LINE = "Sorry I'm late: my cat sat on my shoes, made eye contact, and filed a fo
 
 def main() -> None:
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    assert 1 <= len(LINE) <= 200 and LINE.strip()
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
